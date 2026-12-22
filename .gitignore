@@ -1,0 +1,16 @@
+node_modules/
+raw/
+dist/
+*.exe
+*.zip
+*.pdb
+*.log
+*.key
+*.pem
+*.pfx
+.env*
+.npmrc
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,20 @@
+{
+  "name": "chinese-rhyme",
+  "version": "1.0.0",
+  "description": "寻韵 · 唐诗宋诗宋词成语押韵助手",
+  "scripts": {
+    "build": "node build.cjs",
+    "test": "node test.cjs"
+  },
+  "license": "MIT",
+  "type": "commonjs",
+  "dependencies": {
+    "opencc-js": "^1.4.2",
+    "pinyin-pro": "^3.29.5"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.66.1",
+    "prettier": "^3.10.3"
+  },
+  "private": true
+}

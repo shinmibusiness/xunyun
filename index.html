@@ -1,0 +1,434 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>寻韵 · 押韵助手</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: #faf8f1;
+      color: #213f38;
+      font:
+        15px "Microsoft YaHei",
+        sans-serif;
+      --red: #ac412b;
+      --song: "STKaiti", "KaiTi", "SimSun", serif;
+    }
+    header {
+      position: absolute;
+      top: 0;
+      left: 6%;
+      right: 6%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 80px;
+      z-index: 2;
+    }
+    strong {
+      font: bold 27px var(--song);
+      letter-spacing: 4px;
+    }
+    i {
+      font: 22px var(--song);
+      display: inline-block;
+      color: white;
+      background: var(--red);
+      padding: 5px 3px 5px 7px;
+      border-radius: 5px;
+
+      margin-right: 10px;
+    }
+    button,
+    input {
+      font: inherit;
+      color: inherit;
+      border: none;
+      background: none;
+    }
+    button {
+      cursor: pointer;
+    }
+    button:hover,
+    button.active {
+      color: var(--red);
+    }
+    header button {
+      font-size: 14px;
+    }
+    section {
+      position: relative;
+      text-align: center;
+      padding: 90px 18px 80px;
+      background: linear-gradient(#faf3e7 70%, #faf8f1);
+      overflow: hidden;
+      isolation: isolate;
+    }
+    #art {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      object-fit: cover;
+      object-position: center 86%;
+      mask-image: linear-gradient(#0004, black 30%, black 82%, transparent);
+    }
+    h1 {
+      font: bold 44px var(--song);
+      letter-spacing: 6px;
+      margin: 0 0 30px;
+    }
+    form {
+      display: flex;
+      max-width: 620px;
+      margin: auto;
+      padding: 7px;
+      background: #fffefa;
+      border: 1px solid #c6cec4;
+      border-radius: 12px;
+      box-shadow: 0 8px 30px #28453b12;
+      align-items: center;
+    }
+    form:focus-within {
+      border-color: #426757;
+    }
+    input {
+      width: 0;
+      flex: 1;
+      outline: none;
+      font: 24px var(--song);
+      padding: 0 12px;
+    }
+    input::placeholder {
+      font: 16px sans-serif;
+    }
+    form button {
+      background: #235548;
+      color: white;
+      border-radius: 8px;
+      padding: 15px 26px;
+      letter-spacing: 3px;
+    }
+    form button:hover {
+      background: #163b32;
+      color: white;
+    }
+    form svg {
+      margin-left: 13px;
+      color: #637b71;
+    }
+    aside {
+      margin-top: 18px;
+      color: #687971;
+      font-size: 14px;
+    }
+    aside button {
+      padding: 4px 12px;
+      font: 18px var(--song);
+    }
+    main {
+      max-width: 860px;
+      margin: -24px auto 60px;
+      padding: 0 20px;
+      position: relative;
+    }
+    #summary,
+    nav,
+    article,
+    .line {
+      display: flex;
+      align-items: center;
+    }
+    #summary {
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+    #glyph {
+      font: 38px var(--song);
+      color: var(--red);
+      background: #f4e8db;
+      border: 1px solid #e2c3ae;
+      border-radius: 8px;
+      padding: 8px;
+    }
+    b {
+      font-size: 18px;
+      font-weight: 500;
+    }
+    small {
+      display: block;
+      color: #717a71;
+      font:
+        13px/1.6 "Microsoft YaHei",
+        sans-serif;
+      margin-top: 5px;
+    }
+    label {
+      margin-left: auto;
+      font-size: 14px;
+    }
+    input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      accent-color: #235548;
+      vertical-align: middle;
+    }
+    nav {
+      gap: 32px;
+      border-bottom: 1px solid #ccd3c8;
+    }
+    nav button {
+      padding: 12px 2px;
+      border-bottom: 2px solid transparent;
+    }
+    nav .active {
+      border-color: var(--red);
+    }
+    article {
+      padding: 21px 0;
+      border-bottom: 1px solid #dedfd5;
+      gap: 22px;
+    }
+    article > span {
+      border: 1px solid #bfd1c5;
+      color: #386354;
+      padding: 4px 8px;
+      border-radius: 4px;
+      font-size: 13px;
+      white-space: nowrap;
+    }
+    .line {
+      font: 26px/1.4 var(--song);
+      letter-spacing: 2px;
+      display: block;
+    }
+    em {
+      color: var(--red);
+      font-style: normal;
+    }
+    article button {
+      margin-left: auto;
+      color: #6f7f76;
+      padding: 10px;
+    }
+    svg {
+      vertical-align: middle;
+    }
+    dialog {
+      border: none;
+      background: #fffdf6;
+      color: inherit;
+      border-radius: 14px;
+      width: min(420px, 90%);
+      padding: 28px;
+      line-height: 1.9;
+    }
+    dialog::backdrop {
+      background: #182a2455;
+    }
+    dialog button {
+      float: right;
+      font-size: 22px;
+    }
+    footer {
+      text-align: center;
+      font-size: 13px;
+      color: #747e76;
+      padding: 24px;
+    }
+    p {
+      line-height: 1.9;
+    }
+    @media (max-width: 650px) {
+      h1 {
+        font-size: 30px;
+        letter-spacing: 3px;
+      }
+      section {
+        padding-top: 98px;
+      }
+      nav {
+        justify-content: space-between;
+        gap: 0;
+      }
+      article {
+        gap: 10px;
+      }
+      .line {
+        font-size: 21px;
+        letter-spacing: 0;
+      }
+      article > span {
+        padding: 3px;
+        font-size: 12px;
+      }
+      article button {
+        padding: 4px;
+      }
+      small {
+        font-size: 12px;
+      }
+      form button {
+        padding: 13px 18px;
+      }
+      #glyph {
+        font-size: 30px;
+      }
+      #summary {
+        gap: 9px;
+      }
+      label {
+        font-size: 12px;
+      }
+      aside button {
+        padding: 4px 8px;
+      }
+    }
+    #sounds button {
+      padding: 5px 10px;
+      border-radius: 6px;
+      background: #efeee5;
+      margin: 0 5px 12px 0;
+    }
+    #sounds .active {
+      background: #235548;
+      color: #fff;
+    }
+    #more {
+      display: block;
+      margin: 26px auto;
+      padding: 10px 24px;
+      border: 1px solid #becbc4;
+      border-radius: 8px;
+    }
+    article > div {
+      min-width: 0;
+    }
+    article button {
+      white-space: nowrap;
+    }
+    small {
+      overflow-wrap: anywhere;
+    }
+    @media (min-width: 601px) and (max-width: 1100px) {
+      #art {
+        height: 34vw;
+        mask-image: linear-gradient(
+          transparent,
+          black 32%,
+          black 80%,
+          transparent
+        );
+      }
+    }
+    @media (max-width: 600px) {
+      #art {
+        height: 42vw;
+        object-fit: fill;
+        mask-image: linear-gradient(
+          transparent,
+          black 40%,
+          black 80%,
+          transparent
+        );
+      }
+      aside {
+        text-shadow: 0 0 4px white;
+      }
+      nav button {
+        font-size: 14px;
+      }
+      nav small {
+        font-size: 11px;
+      }
+      main {
+        padding: 0 14px;
+      }
+      #info small {
+        max-width: 160px;
+      }
+      label {
+        white-space: nowrap;
+      }
+      article {
+        gap: 8px;
+      }
+      .line {
+        font-size: 20px;
+      }
+    }
+    @media (min-width: 601px) {
+      nav small {
+        display: inline;
+        margin-left: 7px;
+      }
+    }
+    article .line {
+      text-wrap: balance;
+      line-height: 1.55;
+    }
+    article .line > span {
+      display: inline-block;
+      max-width: 100%;
+    }
+  </style>
+  <header>
+    <strong><i>韵</i>寻韵</strong
+    ><button onclick="help.showModal()">押韵说明　ⓘ</button>
+  </header>
+  <section>
+    <img id="art" src="landscape.png" alt="" />
+    <h1>一字寻韵，诗词相和</h1>
+    <form>
+      <svg
+        width="22"
+        height="22"
+        stroke="currentColor"
+        stroke-width="1.7"
+        fill="none"
+      >
+        <circle cx="9" cy="9" r="7" />
+        <path d="M14 14L21 21" /></svg
+      ><input
+        id="word"
+        aria-label="输入一个汉字"
+        placeholder="输入一个汉字"
+        autofocus
+        autocomplete="off"
+      /><button>寻韵</button>
+    </form>
+    <aside>试一试　</aside>
+  </section>
+  <main hidden>
+    <div id="summary">
+      <div id="glyph"></div>
+      <div id="info"></div>
+      <label><input id="tone" type="checkbox" /> 仅同声调</label>
+    </div>
+    <div id="sounds"></div>
+    <nav></nav>
+    <div id="list" aria-live="polite"></div>
+  </main>
+  <footer>寻韵　·　唐诗 · 宋诗 · 宋词 · 成语</footer>
+  <dialog id="help">
+    <button onclick="help.close()">×</button><b>怎样算押韵？</b>
+    <p>
+      按普通话读音看句末字。「家」jiā、「花」huā、「华」huá 的韵母分别是
+      ia、ua、ua，都归入麻韵。勾选「仅同声调」后，搜「家」会保留「花」，排除「华」。
+    </p>
+    <div class="line">腹有诗书气自<em>华</em></div>
+    <small>苏轼《和董传留别》 · 宋诗</small>
+    <p>
+      这里查的是句末读音，未按古代格律判定原作韵脚。多音字可切换读音，诗句读音由程序标注，可能存在误差。
+    </p>
+  </dialog>
+  <script src="pinyin.js"></script>
+  <script src="corpus.js"></script>
+  <script src="app.js"></script>
+</html>
